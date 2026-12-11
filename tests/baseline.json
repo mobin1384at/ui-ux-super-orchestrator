@@ -1,0 +1,116 @@
+[
+  {
+    "id": "zoom-lock",
+    "expected": "detect",
+    "rule": "A11Y_ZOOM_DISABLED",
+    "html": "<!doctype html><html lang=\"en\"><head><meta name=\"viewport\" content=\"width=device-width,maximum-scale=1,user-scalable=no\"></head><body><p style=\"color:#111\">Hello</p></body></html>"
+  },
+  {
+    "id": "focus-gone",
+    "expected": "detect",
+    "rule": "A11Y_OUTLINE_NONE",
+    "html": "<!doctype html><html lang=\"en\"><head><style>button:focus{outline:none}</style></head><body><button style=\"min-width:48px;min-height:48px;color:#111;background:#eee\">Save</button></body></html>"
+  },
+  {
+    "id": "motion-only",
+    "expected": "detect",
+    "rule": "MOTION_NO_REDUCED_MOTION",
+    "html": "<!doctype html><html lang=\"en\"><head><style>.card{transition:transform 1s ease;color:#111}</style></head><body><div class=\"card\">Card</div></body></html>"
+  },
+  {
+    "id": "rtl-neg",
+    "expected": "detect",
+    "rule": "RTL_NEGATIVE_TRACKING",
+    "html": "<!doctype html><html lang=\"fa\" dir=\"rtl\"><head><style>p{letter-spacing:-1px;color:#111}</style></head><body><p>سلام دنیای فارسی</p></body></html>"
+  },
+  {
+    "id": "low-contrast",
+    "expected": "detect",
+    "rule": "A11Y_LOW_CONTRAST",
+    "html": "<!doctype html><html lang=\"en\"><head><style>body{background:#fff}p{color:#ddd}</style></head><body><p>Low contrast normal text</p></body></html>"
+  },
+  {
+    "id": "no-name",
+    "expected": "detect",
+    "rule": "A11Y_NO_NAME",
+    "html": "<!doctype html><html lang=\"en\"><body><button style=\"width:48px;height:48px\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\"><circle cx=\"10\" cy=\"10\" r=\"8\"/></svg></button></body></html>"
+  },
+  {
+    "id": "wrong-direction",
+    "expected": "detect",
+    "rule": "RTL_WRONG_DIRECTION",
+    "html": "<!doctype html><html lang=\"fa\" dir=\"ltr\"><body><p style=\"color:#111\">آزمون ژنتیک پزشکی دانشگاه علوم پزشکی</p></body></html>"
+  },
+  {
+    "id": "tiny-action",
+    "expected": "detect",
+    "rule": "A11Y_TINY_TARGET",
+    "html": "<!doctype html><html lang=\"en\"><body><button aria-label=\"Close\" style=\"width:10px;height:10px;padding:0;border:0\"><svg aria-hidden=\"true\" width=\"10\" height=\"10\"><rect width=\"10\" height=\"10\"/></svg></button></body></html>"
+  },
+  {
+    "id": "zoom-10",
+    "expected": "clear",
+    "rule": "A11Y_ZOOM_DISABLED",
+    "html": "<!doctype html><html lang=\"en\"><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=10\"></head><body><p style=\"color:#111\">Zoom allowed</p></body></html>"
+  },
+  {
+    "id": "latin-only",
+    "expected": "clear",
+    "rule": "RTL_NEGATIVE_TRACKING",
+    "html": "<!doctype html><html lang=\"fa\" dir=\"rtl\"><head><style>.en{letter-spacing:-0.02em}p{letter-spacing:0;color:#111}</style></head><body><p>آزمون <span class=\"en\" dir=\"ltr\">Example ID</span> آماده است</p></body></html>"
+  },
+  {
+    "id": "legit-zoom",
+    "expected": "clear",
+    "rule": "A11Y_ZOOM_DISABLED",
+    "html": "<!doctype html><html lang=\"en\"><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><p style=\"color:#111\">Legit viewport</p></body></html>"
+  },
+  {
+    "id": "rtl-clean",
+    "expected": "clear",
+    "rule": "RTL_NEGATIVE_TRACKING",
+    "html": "<!doctype html><html lang=\"fa\" dir=\"rtl\"><head><style>p{letter-spacing:0;color:#111}</style></head><body><p>متن فارسی استاندارد با فاصله حروف صفر</p></body></html>"
+  },
+  {
+    "id": "unseen-viewport-reordered-1.0",
+    "expected": "detect",
+    "rule": "A11Y_ZOOM_DISABLED",
+    "html": "<!doctype html><html lang=\"en\"><head><meta content=\"maximum-scale=1.0, width=device-width\" name=\"viewport\"></head><body><p style=\"color:#111\">Locked 1.0</p></body></html>"
+  },
+  {
+    "id": "unseen-viewport-10.0-clean",
+    "expected": "clear",
+    "rule": "A11Y_ZOOM_DISABLED",
+    "html": "<!doctype html><html lang=\"en\"><head><meta content=\"maximum-scale=10.0, width=device-width, initial-scale=1.0\" name=\"viewport\"></head><body><p style=\"color:#111\">Open 10.0</p></body></html>"
+  },
+  {
+    "id": "unseen-focus-replacement-ring",
+    "expected": "clear",
+    "rule": "A11Y_OUTLINE_NONE",
+    "html": "<!doctype html><html lang=\"en\"><head><style>button:focus{outline:none;box-shadow:0 0 0 3px #1d4ed8}</style></head><body><button style=\"min-width:48px;min-height:48px;color:#111;background:#eee\">Save</button></body></html>"
+  },
+  {
+    "id": "unseen-transparent-bg-low-contrast",
+    "expected": "detect",
+    "rule": "A11Y_LOW_CONTRAST",
+    "html": "<!doctype html><html lang=\"en\"><head><style>body{background:#fff}.wrap{background:transparent}.txt{color:#ccc}</style></head><body><div class=\"wrap\"><span class=\"txt\">Faint over transparent</span></div></body></html>"
+  },
+  {
+    "id": "unseen-small-glyph-generous-btn",
+    "expected": "clear",
+    "rule": "A11Y_TINY_TARGET",
+    "html": "<!doctype html><html lang=\"en\"><body><button aria-label=\"Close\" style=\"width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#111\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\"><rect width=\"16\" height=\"16\"/></svg></button></body></html>"
+  },
+  {
+    "id": "unseen-unrelated-reduced-motion",
+    "expected": "detect",
+    "rule": "MOTION_NO_REDUCED_MOTION",
+    "html": "<!doctype html><html lang=\"en\"><head><style>.hero{transition:transform 0.9s ease;color:#111}@media (prefers-reduced-motion:reduce){.unrelated-footer{transition:none}}</style></head><body><div class=\"hero\">Hero</div></body></html>"
+  },
+  {
+    "id": "unseen-cue-hidden-380px",
+    "expected": "detect",
+    "rule": "CUE_HIDDEN_AT_BREAKPOINT",
+    "html": "<!doctype html><html lang=\"fa\" dir=\"rtl\"><head><style>@media (max-width:380px){#mark svg{display:none}}</style></head><body><button id=\"mark\" style=\"min-width:48px;min-height:48px;color:#111;background:#eee\"><svg data-cue=\"know-check\" aria-hidden=\"true\" width=\"18\" height=\"18\"><path d=\"M2 9l4 4 10-10\"/></svg> بلدم</button></body></html>"
+  }
+]

@@ -1,0 +1,410 @@
+[
+  {
+    "id": "R-01",
+    "block": "intent",
+    "criterion": "Give saturated accents a hierarchy or identity job.",
+    "verify": "Remove the accent and identify the remaining cue."
+  },
+  {
+    "id": "R-02",
+    "block": "integrity",
+    "criterion": "Read punctuation aloud in context.",
+    "verify": "Compare the edited copy with the brand voice and original claims."
+  },
+  {
+    "id": "R-03",
+    "block": "integrity",
+    "criterion": "Reflow with usable targets.",
+    "verify": "Inspect the smallest width and target boxes including sticky overlays."
+  },
+  {
+    "id": "R-04",
+    "block": "intent",
+    "criterion": "Keep useful action and status icons.",
+    "verify": "Identify each meaning with and without color at a narrow boundary."
+  },
+  {
+    "id": "R-05",
+    "block": "craft",
+    "criterion": "Order sections by the user's sequence.",
+    "verify": "Describe the first decision before reading navigation."
+  },
+  {
+    "id": "R-06",
+    "block": "intent",
+    "criterion": "Set type for script, content and scale.",
+    "verify": "Check glyphs, measures, fallback and figures on the longest text."
+  },
+  {
+    "id": "R-07",
+    "block": "intent",
+    "criterion": "Account for textures and patterns.",
+    "verify": "Compare subject recognition and text readability with the pattern removed."
+  },
+  {
+    "id": "R-08",
+    "block": "intent",
+    "criterion": "Use arrows to communicate direction or destination.",
+    "verify": "Try the equivalent RTL and LTR path."
+  },
+  {
+    "id": "R-09",
+    "block": "intent",
+    "criterion": "Attach status badges to real data.",
+    "verify": "Switch state and check that obsolete status disappears."
+  },
+  {
+    "id": "R-10",
+    "block": "intent",
+    "criterion": "Keep blur localized.",
+    "verify": "Test a busy backdrop and reduced transparency."
+  },
+  {
+    "id": "R-11",
+    "block": "craft",
+    "criterion": "Fit nested corners to inset and tokens.",
+    "verify": "Check concentric edges at actual size."
+  },
+  {
+    "id": "R-12",
+    "block": "intent",
+    "criterion": "Use shadows for a layer relationship.",
+    "verify": "Identify the raised element and its purpose."
+  },
+  {
+    "id": "R-13",
+    "block": "intent",
+    "criterion": "Limit light effects to an intentional signal.",
+    "verify": "Check the low-contrast edge of the affected surface."
+  },
+  {
+    "id": "R-14",
+    "block": "intent",
+    "criterion": "Size repeated objects to their contents.",
+    "verify": "Compare short, long and missing values without empty filler tiles."
+  },
+  {
+    "id": "R-15",
+    "block": "craft",
+    "criterion": "Name the button's consequence.",
+    "verify": "Predict the next state from the label and activate it."
+  },
+  {
+    "id": "R-16",
+    "block": "craft",
+    "criterion": "Tie benefits to a real product ability.",
+    "verify": "Find evidence for every material benefit."
+  },
+  {
+    "id": "R-17",
+    "block": "integrity",
+    "criterion": "Give numbers an origin, baseline, period and unit as appropriate.",
+    "verify": "Trace each displayed metric and recalculate a sample."
+  },
+  {
+    "id": "R-18",
+    "block": "integrity",
+    "criterion": "Use authorized endorsements only.",
+    "verify": "Find provenance or omit the endorsement."
+  },
+  {
+    "id": "R-19",
+    "block": "intent",
+    "criterion": "Connect motion to a change.",
+    "verify": "Interrupt the transition and retest with reduced motion."
+  },
+  {
+    "id": "R-20",
+    "block": "craft",
+    "criterion": "Express identity through content and composition.",
+    "verify": "Replace the logo mentally and identify an unmistakable relationship."
+  },
+  {
+    "id": "R-21",
+    "block": "craft",
+    "criterion": "Match the theme to the setting.",
+    "verify": "Check supported themes and persisted theme choice."
+  },
+  {
+    "id": "R-22",
+    "block": "intent",
+    "criterion": "Make imagery informative.",
+    "verify": "Verify the actual object, crop, caption and alternative."
+  },
+  {
+    "id": "R-23",
+    "block": "integrity",
+    "criterion": "Use authorized materials.",
+    "verify": "Check the source and allowed use for each shipped asset."
+  },
+  {
+    "id": "R-24",
+    "block": "integrity",
+    "criterion": "Resolve destinations.",
+    "verify": "Open deep links, return and verify the expected route."
+  },
+  {
+    "id": "R-25",
+    "block": "integrity",
+    "criterion": "Test contrast of text and necessary graphical cues.",
+    "verify": "Measure composited foreground and background in relevant states."
+  },
+  {
+    "id": "R-26",
+    "block": "integrity",
+    "criterion": "Operate the actual controls.",
+    "verify": "Complete the main path using touch and keyboard."
+  },
+  {
+    "id": "R-27",
+    "block": "integrity",
+    "criterion": "Design for data states.",
+    "verify": "Trigger empty, loading, rejected, stale and confirmed outcomes."
+  },
+  {
+    "id": "R-28",
+    "block": "integrity",
+    "criterion": "Answer genuine user questions.",
+    "verify": "Tie each FAQ to an observed need or documented product condition."
+  },
+  {
+    "id": "R-29",
+    "block": "craft",
+    "criterion": "Keep the palette semantic.",
+    "verify": "Map colors to tokens and check selected versus successful."
+  },
+  {
+    "id": "R-30",
+    "block": "craft",
+    "criterion": "Take principles from references.",
+    "verify": "Show original structure and licensed assets."
+  },
+  {
+    "id": "R-31",
+    "block": "craft",
+    "criterion": "Justify consequential craft choices.",
+    "verify": "Connect one concrete design change to a user task."
+  },
+  {
+    "id": "R-32",
+    "block": "integrity",
+    "criterion": "Make keyboard focus visible and logical.",
+    "verify": "Use Tab, reverse Tab, Enter, Space and Escape with focus restoration."
+  },
+  {
+    "id": "R-33",
+    "block": "integrity",
+    "criterion": "Edit the owning source.",
+    "verify": "Review changes for generated-file patches and duplicate components."
+  },
+  {
+    "id": "R-34",
+    "block": "integrity",
+    "criterion": "Check the full theme set.",
+    "verify": "Exercise disabled, selected, focused, error and media under each supported theme."
+  },
+  {
+    "id": "R-35",
+    "block": "integrity",
+    "criterion": "Verify execution.",
+    "verify": "Record build outcome, unexpected console errors and a normal journey."
+  },
+  {
+    "id": "R-36",
+    "block": "integrity",
+    "criterion": "Support consequential claims.",
+    "verify": "Verify any adoption, compliance, performance or protection claim."
+  },
+  {
+    "id": "R-37",
+    "block": "integrity",
+    "criterion": "Carry forward approved decisions.",
+    "verify": "Map the chosen direction to the owner instruction or record a draft assumption."
+  },
+  {
+    "id": "R-38",
+    "block": "integrity",
+    "criterion": "Separate synthetic from real.",
+    "verify": "Inspect sample labels and remove test-only actions from live screens."
+  },
+  {
+    "id": "R-39",
+    "block": "integrity",
+    "criterion": "Expose semantics and adapt to access settings.",
+    "verify": "Inspect names, language, landmarks, labels, zoom, alternatives and motion preferences."
+  },
+  {
+    "id": "R-40",
+    "block": "integrity",
+    "criterion": "Budget loading and stability.",
+    "verify": "Measure delayed media, font swap and interaction with real content."
+  },
+  {
+    "id": "RASTAV-01",
+    "when": "Mobile icon action",
+    "criterion": "Prefer a 48px hit box with separation. Keep the glyph optically balanced.",
+    "verify": "Measure the clickable parent and reach adjacent targets.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DeW8bw4gbwS/"
+  },
+  {
+    "id": "RASTAV-02",
+    "when": "Action labels",
+    "criterion": "Name the next effect or location.",
+    "verify": "Compare prediction with the next screen.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DeYy1rgiI9V/"
+  },
+  {
+    "id": "RASTAV-03",
+    "when": "Form or save failure",
+    "criterion": "Explain the cause and a way forward near its source.",
+    "verify": "Trigger validation and connection failure separately.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DeaeUEuoe7n/"
+  },
+  {
+    "id": "RASTAV-04",
+    "when": "Action hierarchy",
+    "criterion": "Emphasize the next decision while keeping equal choices balanced.",
+    "verify": "Compare initial and recovery hierarchy.",
+    "source": "https://www.instagram.com/rastav.ir/reel/Deed6m3NyiK/"
+  },
+  {
+    "id": "RASTAV-05",
+    "when": "Empty results",
+    "criterion": "Explain why content is absent and offer the relevant remedy.",
+    "verify": "Compare no records, no matches, access and failure.",
+    "source": "https://www.instagram.com/rastav.ir/reel/Deg_k3hNqDD/"
+  },
+  {
+    "id": "RASTAV-06",
+    "when": "Nested shapes",
+    "criterion": "Align concentric corners, starting at outer radius minus inset with a zero floor.",
+    "verify": "Inspect the actual inset and optical result.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DelrtlmFR2o/"
+  },
+  {
+    "id": "RASTAV-07",
+    "when": "Money",
+    "criterion": "Keep grouping, precision and visible unit consistent.",
+    "verify": "Recalculate totals and verify units after switching a method.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DeooiS6iIBf/"
+  },
+  {
+    "id": "RASTAV-08",
+    "when": "Persian reading",
+    "criterion": "Use readable shaping, alignment, measure and leading.",
+    "verify": "Inspect long names and prose at 320px and enlarged text.",
+    "source": "https://www.instagram.com/rastav.ir/reel/Dey8MnKFIGq/"
+  },
+  {
+    "id": "RASTAV-09",
+    "when": "Delayed feedback",
+    "criterion": "Reserve normal media and feedback space.",
+    "verify": "Compare the action position across a common error and recovery.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DfHyoE6tuvt/"
+  },
+  {
+    "id": "RASTAV-10",
+    "when": "Persian search",
+    "criterion": "Normalize Arabic and Persian letter variants in both keys.",
+    "verify": "Find the same record with ي/ی and ك/ک and retain the original name.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DfKe-cWkTuf/"
+  },
+  {
+    "id": "RASTAV-11",
+    "when": "Removal",
+    "criterion": "Offer faithful undo for reversible work and clear confirmation otherwise.",
+    "verify": "Undo or cancel and check order, totals and focus.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DfM_RcAADuz/"
+  },
+  {
+    "id": "RASTAV-12",
+    "when": "Return from detail",
+    "criterion": "Restore the query, filters, order, scroll and origin focus.",
+    "verify": "Open a late item from a filtered list and return.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DfPhnV3kyQ1/"
+  },
+  {
+    "id": "RASTAV-13",
+    "when": "Unavailable action",
+    "criterion": "Explain the remaining condition next to the disabled action.",
+    "verify": "Meet it without a hover-only hint and recheck activation.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DfSNQ4rgfgL/"
+  },
+  {
+    "id": "RASTAV-15",
+    "when": "Async writes",
+    "criterion": "Expose pending and confirm only after acknowledgement.",
+    "verify": "Try repeated submission, an old reply and a rejected retry.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DfcgcsXDnCX/"
+  },
+  {
+    "id": "RASTAV-16",
+    "when": "Filtering",
+    "criterion": "Show active conditions with individual removal.",
+    "verify": "Remove one by keyboard and check the remainder and count.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DfhqI38j23Y/"
+  },
+  {
+    "id": "RASTAV-17",
+    "when": "Access code",
+    "criterion": "Accept complete supported input and pasted variants in logical order.",
+    "verify": "Test mixed digits, separators, leading zero, invalid length, expiry and paste.",
+    "source": "https://www.instagram.com/rastav.ir/reel/Dgcv9Xohf3V/"
+  },
+  {
+    "id": "RASTAV-18",
+    "when": "Dependent data",
+    "criterion": "Keep details consistent with the current selection.",
+    "verify": "Respond to rapid A then B requests in reverse order.",
+    "source": "https://www.instagram.com/rastav.ir/reel/Dgfj-xlhEmz/"
+  },
+  {
+    "id": "RASTAV-19",
+    "when": "Typing",
+    "criterion": "Preserve neutral input during ordinary entry.",
+    "verify": "Type slowly, submit a mistake and correct it.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DgiI1meOVUa/"
+  },
+  {
+    "id": "RASTAV-20",
+    "when": "Auto-moving gallery",
+    "criterion": "Provide pause, navigation and position. Respect reduced motion.",
+    "verify": "Pause by interaction and verify user control independently of real deadlines.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DgktrlbBRnr/"
+  },
+  {
+    "id": "RASTAV-21",
+    "when": "Multi-field validation",
+    "criterion": "Preserve valid values and direct attention to the actual error.",
+    "verify": "Reject one field and inspect all siblings.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DgnSXxegjF5/"
+  },
+  {
+    "id": "RASTAV-22",
+    "when": "Image gallery",
+    "criterion": "Offer direct selection with current position.",
+    "verify": "Choose a later image and verify preview and accessible state.",
+    "source": "https://www.instagram.com/rastav.ir/reel/Dgp3KkohV_Y/"
+  },
+  {
+    "id": "RASTAV-23",
+    "when": "Promotion code",
+    "criterion": "Keep secondary redemption near the summary.",
+    "verify": "Apply, reject and remove without losing checkout state.",
+    "source": "https://www.instagram.com/rastav.ir/reel/Dgsb89qvAcF/"
+  },
+  {
+    "id": "RASTAV-24",
+    "when": "Short exclusive choice",
+    "criterion": "Expose comparable options directly with full-label controls.",
+    "verify": "Operate the label and keyboard and verify one selected value.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DgvAwKdRJG1/"
+  },
+  {
+    "id": "RASTAV-25",
+    "when": "Password creation",
+    "criterion": "Communicate the actual policy before typing and show progress.",
+    "verify": "Meet each rule separately and verify the server agreement.",
+    "source": "https://www.instagram.com/rastav.ir/reel/DgxlixmBQkK/"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "version": "2.1.0",
+  "controls": [{"id":"first-job","selector":"#job1","firstView":true,"role":"button","minHeightPx":44}],
+  "journeys":[
+    {"id":"switch-ready-undo","steps":[
+      {"op":"tap","selector":"#job2"},
+      {"op":"attribute","selector":"#job2","key":"aria-pressed","value":"true"},
+      {"op":"text","selector":"#title","value":"Canal atlas"},
+      {"op":"text","selector":"#sample","value":"Lock No. 4"},
+      {"op":"click","selector":"#send"},
+      {"op":"text","selector":"#count","value":"2 waiting"},
+      {"op":"text","selector":"#status","value":"Canal atlas is ready"},
+      {"op":"press","selector":"#send","value":"Enter"},
+      {"op":"text","selector":"#count","value":"3 waiting"},
+      {"op":"text","selector":"#status","value":"Canal atlas is waiting"}
+    ]}
+  ]
+}

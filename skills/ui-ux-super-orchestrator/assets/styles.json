@@ -1,0 +1,49 @@
+{
+  "families": {
+    "tactile-native": "Tactile Native Clarity",
+    "adaptive-expressive": "Adaptive Expressive Surfaces",
+    "precision-technical": "Precision Technical Tooling",
+    "structured-commerce": "Structured SaaS and Commerce Clarity",
+    "swiss-editorial": "Swiss Grid and Editorial Authority",
+    "warm-humanist": "Warm Humanist Craft",
+    "operational-console": "High-Density Operational Console",
+    "poster-led": "Bold Expressive and Poster-Led",
+    "persian-mobile": "Persian-First Modern RTL Editorial and Mobile"
+  },
+  "domains": {
+    "mobile-utility": "tactile-native",
+    "adaptive-learning": "adaptive-expressive",
+    "technical": "precision-technical",
+    "commerce": "structured-commerce",
+    "publishing": "swiss-editorial",
+    "coaching": "warm-humanist",
+    "operations": "operational-console",
+    "launch": "poster-led",
+    "persian-mobile": "persian-mobile",
+    "general": "structured-commerce"
+  },
+  "feels": {
+    "calm": {
+      "default": "swiss-editorial",
+      "persian-mobile": "persian-mobile"
+    },
+    "precise": {
+      "default": "precision-technical",
+      "operations": "operational-console",
+      "commerce": "structured-commerce"
+    },
+    "tactile": {
+      "default": "tactile-native",
+      "adaptive-learning": "adaptive-expressive"
+    },
+    "warm": {
+      "default": "warm-humanist",
+      "persian-mobile": "persian-mobile"
+    },
+    "expressive": {
+      "default": "poster-led",
+      "adaptive-learning": "adaptive-expressive",
+      "mobile-utility": "adaptive-expressive"
+    }
+  }
+}

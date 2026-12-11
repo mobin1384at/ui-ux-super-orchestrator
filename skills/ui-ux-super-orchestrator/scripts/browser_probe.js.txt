@@ -1,0 +1,97 @@
+() => {
+  // Sample rendered geometry. Selection and interpretation still need a human.
+  const findings = [], cues = Object.create(null), gaps = new Set(), layout = [];
+  const report = (id, message, target, severity = 'P1') => {
+    if (findings.length >= 200) {
+      gaps.add('Finding limit reached');
+      return;
+    }
+    findings.push({id, message, target, severity});
+  };
+  const style = el => window.getComputedStyle(el);
+  const alpha = el => {
+    for (let p = el; p; p = p.parentElement) {
+      const s = style(p);
+      if (s.display === 'none' || s.visibility !== 'visible' || +s.opacity === 0) return false;
+    }
+    return true;
+  };
+  const rgb = color => {
+    const m = /^rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)$/.exec(color);
+    return m && [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4] ?? 1)];
+  };
+  const luminance = c => c.slice(0,3).reduce((v,n,i) => {
+    n /= 255;
+    return v + [0.2126,0.7152,0.0722][i] * (n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4);
+  }, 0);
+  const background = el => {
+    let color;
+    for (let p = el; p; p = p.parentElement) {
+      const s = style(p), b = rgb(s.backgroundColor);
+      if (s.opacity !== '1' || s.mixBlendMode !== 'normal' || s.filter !== 'none') return null;
+      if (color) continue;
+      if (!b || s.backgroundImage !== 'none' || (b[3] > 0 && b[3] !== 1)) return null;
+      if (b[3] === 1) color = b;
+    }
+    return color || (style(document.documentElement).colorScheme === 'normal' ? [255,255,255,1] : null);
+  };
+  const html = document.documentElement;
+  if (html.scrollWidth > innerWidth + 1) report('VIEWPORT_OVERFLOW','Document width exceeds viewport','html');
+  if (document.querySelector('iframe')) gaps.add('Embedded documents require a separate review');
+  const nodes = document.querySelectorAll('body *');
+  if (nodes.length > 4000) gaps.add('Only the first 4000 elements sampled');
+  for (let i=0; i<Math.min(nodes.length,4000); i++) {
+    const el = nodes[i], s = style(el), r = el.getBoundingClientRect();
+    const location = el.tagName.toLowerCase() + '[' + i + ']';
+    const visible = r.width > 0 && r.height > 0 && alpha(el);
+    if (el.hasAttribute('data-cue')) {
+      const key = el.getAttribute('data-cue');
+      if (Object.hasOwn(cues,key)) gaps.add('Repeated cue keys need scoped selectors');
+      cues[key] = visible || Object.hasOwn(cues,key) && !!cues[key];
+    }
+    if (!visible) continue;
+    const txt = Array.from(el.childNodes).filter(n => n.nodeType===3).map(n=>n.textContent).join('').trim();
+    // Store only coarse geometry and roles, without visible text, IDs or classes.
+    if (layout.length < 48 && r.top < 2.5*innerHeight && r.bottom > 0 && r.width >= 30) {
+      const tag = el.tagName.toLowerCase();
+      let role = null;
+      if (el.matches('h1,h2,h3,[role=heading]')) role = 'heading';
+      else if (el.matches('button,a[href],[role=button]')) role = 'action';
+      else if (el.matches('input,select,textarea')) role = 'field';
+      else if (el.matches('img,video,canvas,figure,picture')) role = 'media';
+      else if (el.matches('form,main,nav,header,aside,article,section,table,ul,ol,footer')) role = tag;
+      else if (s.display.includes('grid') || s.display.includes('flex')) role = s.display;
+      else if (txt && r.width > .20 * innerWidth) role = 'copy';
+      if (role) layout.push([role, Math.round(8*r.left/innerWidth),Math.round(8*r.top/innerHeight),
+         Math.round(8*r.width/innerWidth),Math.round(8*r.height/innerHeight)]);
+    }
+    if (txt) {
+      if (/[\u0600-\u06ff]/.test(txt) && parseFloat(s.letterSpacing) < 0)
+        report('RTL_NEGATIVE_TRACKING','Connected script has negative tracking',location);
+      const bg = background(el), fg = rgb(s.color);
+      if (bg && fg && fg[3] === 1 && s.textShadow === 'none') {
+        const [lo,hi]=[luminance(bg),luminance(fg)].sort((a,b)=>a-b);
+        const ratio=(hi+.05)/(lo+.05), size=parseFloat(s.fontSize);
+        const min = size >= 24 || (size >= 18.666 && parseFloat(s.fontWeight) >= 700) ? 3 : 4.5;
+        if (ratio < min) report('A11Y_LOW_CONTRAST','Simple color pair ratio '+ratio.toFixed(2)+' < '+min,location);
+      } else gaps.add('Inspect composited or unsupported text colors manually');
+    }
+    if (el.matches('button, a[href], [role="button"], input:not([type="hidden"]), select, textarea')) {
+      const label = el.labels && el.labels[0];
+      const box = label && label.contains(el) ? label.getBoundingClientRect() : r;
+      if ((box.height < 24 || box.width < 24) && s.display !== 'inline')
+        report('A11Y_TINY_TARGET','Check actual target, adjacent spacing and exceptions',location);
+      if (el.matches('button,[role="button"]') && !el.innerText?.trim() && !el.getAttribute('aria-label') &&
+          !el.getAttribute('aria-labelledby') && !el.title && !el.querySelector('img[alt],svg title'))
+        report('A11Y_NO_NAME','Verify accessible name',location);
+      if (el.matches('button') && !el.innerText?.trim() && el.querySelector('svg') && Math.min(r.width,r.height)<48)
+        report('RASTAV_01_ICON_TARGET','Review mobile icon hit box against 48px product target',location,'P2');
+    }
+    const durations = s.transitionDuration.split(',').map(parseFloat);
+    const props = s.transitionProperty.split(',').map(x=>x.trim());
+    if (props.some((prop,j)=> durations[j % durations.length] >= .4 && !['opacity','color','background-color','none'].includes(prop)) ||
+        s.animationName !== 'none' && s.animationDuration.split(',').some(x=>parseFloat(x)>=.4))
+      report('MOTION_NO_REDUCED_MOTION','Long effect remains under reduced motion. Check its purpose.',location);
+  }
+  return {findings,cues,gaps:[...gaps],layout};
+}

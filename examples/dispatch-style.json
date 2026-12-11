@@ -1,0 +1,13 @@
+{
+  "primaryFamily": "operational-console",
+  "secondaryFamily": null,
+  "domainFit": "A print shop operator compares impending pickup times before marking the next proof ready.",
+  "polarityAndTokens": "Paper canvas, dark readable ink, green selection with a pressed state, and deep orange for the action.",
+  "typographyAndScript": "System text for the queue with aligned minute values and a distinct time format. Verify long job names on a narrow screen.",
+  "surfacesAndMotion": "Flat divider-separated queue with an adjacent desktop proof. Selection updates in place. Use the same stable direct update with reduced motion.",
+  "guardrails": [
+    "No summary tiles above the earliest pickup row.",
+    "Selection has a visible pressed state with a name and remains operable from the keyboard.",
+    "Narrow screens expose the current proof and its readiness action within the same reading flow."
+  ]
+}

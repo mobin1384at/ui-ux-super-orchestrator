@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+.ui-ux-backups/
+.env
+.env.*
+.DS_Store
+playwright-report/
+test-results/

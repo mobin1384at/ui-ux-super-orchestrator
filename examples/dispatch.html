@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print room · Proof queue</title>
+<style>
+*{box-sizing:border-box}
+body{background:#faf8f2;color:#28281e;margin:0 auto;max-width:1120px;padding:0 clamp(16px,5vw,60px);font:16px/1.5 system-ui,sans-serif}
+header,section,li button{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:3px solid;padding:20px 0;flex-wrap:wrap}
+header strong{font:700 20px Georgia,serif}
+small{font:13px ui-monospace,monospace;letter-spacing:.03em}
+h1{font:normal clamp(34px,5vw,54px)/1.1 Georgia,serif;margin:26px 0 10px}
+p{margin:6px 0 20px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);margin:28px 0}
+h2{font-size:19px;margin:0}
+ol{padding:0;margin:0;list-style:none;border-top:1px solid #625f51}
+button{font:inherit;cursor:pointer;color:inherit;min-height:48px}
+li button{background:none;border:0;border-bottom:1px solid #999480;text-align:start;width:100%;padding:16px 8px}
+time{font:15px ui-monospace,monospace}
+li button[aria-pressed=true]{background:#243e33;color:white}
+button:focus-visible{outline:3px solid #a83411;outline-offset:3px}
+button:active{box-shadow:inset 0 0 0 2px currentColor}
+#send{background:#943013;color:white;padding:10px 18px;border:0;border-radius:3px}
+#sheet{border-block:1px solid #625f51;padding-block:18px}
+#status{margin-top:16px;min-height:50px;font-weight:bold;color:#344f42}
+#proof{background:#e9e5d8;padding:14px 20px;display:grid;gap:6px;margin-block:14px}
+#proof strong{font:normal 24px Georgia,serif}
+@media(max-width:690px){main{grid-template-columns:1fr;gap:18px;margin-top:18px}li button{padding:10px}h1{margin-top:20px}header{padding-block:12px}}
+</style>
+<header><strong>Field Press</strong><small>DEMO / WED 12 JUN</small></header>
+<h1>Proofs due today</h1>
+<p>Choose a job, review the correction, then mark the proof ready for pickup.</p>
+<main>
+<div>
+<section><h2>Pickup order</h2><small id="count">3 waiting</small></section>
+<ol id="queue">
+<li><button id="job1" aria-pressed="true"><time>09:30</time><b>Orchid index</b><small>01</small></button></li>
+<li><button id="job2" aria-pressed="false"><time>11:00</time><b>Canal atlas</b><small>02</small></button></li>
+<li><button id="job3" aria-pressed="false"><time>15:15</time><b>Tide tables</b><small>03</small></button></li>
+</ol>
+</div>
+<article id="sheet" aria-labelledby="title">
+<small id="meta">JOB 01 / 09:30</small>
+<h2 id="title">Orchid index</h2>
+<div id="proof"><small id="folio">PAGE 17 / CAPTION</small><strong id="sample">Orchis mascula</strong></div>
+<p id="fix">Verify the italic species name against the corrected caption.</p>
+<button id="send">Mark proof ready</button>
+<p role="status" id="status"></p>
+</article>
+</main>
+<script>
+const find = id => document.getElementById(id);
+const items = [
+  ['PAGE 17 / CAPTION','Orchis mascula','Verify the italic species name against the corrected caption.'],
+  ['PLATE 6 / LEGEND','Lock No. 4','Check that the lock number matches the revised map legend.'],
+  ['PAGE 4 / COLUMN 1','Low tide 06:24','Check the leading zero on the morning tide time.']
+];
+const ready = new Set();
+const jobs = [...document.querySelectorAll('li button')];
+let selected = 0;
+function render(index) {
+  selected = index;
+  const button = jobs[index];
+  jobs.forEach((b,i) => {
+    b.setAttribute('aria-pressed',String(index === i));
+    b.querySelector('small').textContent = ready.has(i) ? 'Ready' : '0'+(i+1);
+  });
+  find('title').textContent = button.querySelector('b').textContent;
+  find('meta').textContent = 'JOB 0' + (index+1) + ' / ' + button.querySelector('time').textContent;
+  ['folio','sample','fix'].forEach((id,i)=>find(id).textContent=items[index][i]);
+  find('sample').style.fontStyle = index === 0 ? 'italic' : 'normal';
+  find('send').textContent = ready.has(index) ? 'Return to waiting' : 'Mark proof ready';
+  find('count').textContent = (jobs.length-ready.size)+' waiting';
+  find('status').textContent = find('title').textContent + (ready.has(index) ? ' is ready for pickup.' : ' is waiting for review.');
+}
+jobs.forEach((job,i) => job.addEventListener('click',()=>render(i)));
+find('send').addEventListener('click',()=>{
+  if (ready.has(selected)) ready.delete(selected);
+  else ready.add(selected);
+  render(selected);
+});
+render(0);
+</script>
+</html>

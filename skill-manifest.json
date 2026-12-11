@@ -1,0 +1,31 @@
+{
+  "name": "ui-ux-super-orchestrator",
+  "version": "2.2.0",
+  "algorithm": "sha256",
+  "files": {
+    "LICENSE.txt": "2f03ae0b74c258d29851acc42fb25b52994907342633228c7978b54527f974c0",
+    "SKILL.md": "c74ba29a60228cfc5025cd501644dc20754f54095720f4db5f45abdf10c2f733",
+    "agents/openai.yaml": "d47adf3b895fbda78cc5171290eed6f47c46c986823e609278937725fec60c97",
+    "assets/DESIGN-template.md": "96e738385e29c2cbfdc775e8a9a4ebf32ee802464533cf707ebc06fac1b6a35f",
+    "assets/checks.json": "7e71ec3b958832320aa8fbebe94855b29ec6cedf0147effaaca2239960f14090",
+    "assets/styles.json": "12393fe328530076afee75e774e0ecf4547907a10b4ed23a9f26ae05ff63dd75",
+    "assets/task.json": "a98ca874d4f271e540fca71b442ec811c781b296e57d86b79858106540f1efab",
+    "references/ANTI-SLOP-LICENSE.txt": "9fd83fb1fda52ca0094b96e2ed5a3d6c42a81b95a6c6326553f5bbe570f443de",
+    "references/catalog.md": "c250973e5a94d5ad40062513d45d3ca53c436d57c123bbf0ccd6f0dadf8f2f76",
+    "references/credits.md": "af0d65ecedae17f81a1d58be65479371d1cb48f88c6c57712572267dab94e42b",
+    "references/direction.md": "e1bb82bb9ec6308e6620ec1acf405ece0371e3add1a9012980442947e9632251",
+    "references/implementation.md": "49439fb281c78e1c250cd8b4bb277745e38309de192b7a4fe892f4aca41a3191",
+    "references/interaction.md": "107b9415c422f67e8d9dcc97b46992cf616c6b1e6c1ad923ec868b27384e5917",
+    "references/language.md": "1732196e16f6a0336910488c22d556090e6b5f8ac3292023714430ef258e7d1b",
+    "references/probes.md": "c03a1e3acf563833bf24659e6819bc9a4140125e24a0bd69067108e15d062a44",
+    "references/review.md": "e3d3c94371e7485bfe7e74b7d6ee9ebf3de772fb943f7d94636ceaccfd6e5d3b",
+    "references/styles.md": "76ac3af5d1243b0da922ee215c72a41557ea9ebd7dc9ddc650e3a635ffc5db7e",
+    "scripts/browser_probe.js.txt": "85c68f2cc1cd73f0cc8cf28d202989d2c8b9f37b56202fd8db96fa23f395d0e5",
+    "scripts/contracts.py": "983f7e8e5b66349885aea249ec66b81f71f17ea7f66e14c5c5ecae1806cdb65f",
+    "scripts/review.py": "4355972ce93d91254ca5bc2525bc63e855beecc608039121483e3219e592c2cd",
+    "scripts/runtime.py": "262b0fa9f633ec6360a7c48bc715fcfde03ca942a2c3652f221178ad2a059c89",
+    "scripts/slop_audit.py": "43fd9c8bb117f2445c68880d02b717b3465ac5bde3b4f333b941f24f70ac6858",
+    "scripts/source_checks.py": "c52e051970e1067eada03a4257f13ec029c5522bef9d06a9b6473e839fc8f5e6",
+    "scripts/styles.py": "de8a601f30a4c99e78d62848fbec35a976b515a97e3d915c8dde19109ffe2d9e"
+  }
+}

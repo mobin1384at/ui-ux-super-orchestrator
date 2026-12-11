@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورود به جلسه · آزمون آزمایشی</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f2;color:#172d39;font:16px/1.72 Vazirmatn,"Noto Sans Arabic",Tahoma,sans-serif}
+header{background:#12313f;color:#fff}
+header div,main{width:min(100% - 36px,420px);margin-inline:auto}
+header div{display:flex;align-items:center;justify-content:space-between;padding-block:14px;font-size:14px}
+header svg{vertical-align:middle;margin-inline-end:6px}
+main{padding-block:clamp(18px,7vh,86px)}
+h1{font-size:clamp(23px,5vw,30px);margin:0 0 6px;line-height:1.45}
+small{font-size:14px;color:#435962}
+p{margin:0}
+form{margin-block:18px;border-top:1px solid #c0ced1;padding-block-start:18px}
+label{font-weight:700;display:block}
+input,button{display:block;width:100%;font:inherit;border-radius:8px}
+input{margin-top:7px;font:600 26px/1.4 ui-monospace,monospace;padding:10px;border:1px solid #566e77;color:#12313f;text-align:center;letter-spacing:.16em}
+input[aria-invalid=true]{border-color:#a02626}
+button{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 14px;min-height:48px;cursor:pointer;background:#00645e;color:white;border:0;font-weight:bold}
+button:active{background:#06423e}
+:focus-visible{outline:3px solid #ab4a00;outline-offset:3px}
+#hint{font-size:14px;padding-block:6px;min-height:3.6em;color:#9d2424}
+details{margin-top:14px;color:#394f58;font-size:14px}
+summary{cursor:pointer;padding-block:8px;font-weight:bold}
+#receipt{border-inline-start:4px solid #00645e;margin:24px 0;padding-inline-start:14px}
+@media(max-height:680px){main{padding-block:16px}form{margin-block:12px;padding-block-start:12px}}
+</style>
+<header><div><strong><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 8 10-5 10 5-10 5-10-5ZM6 10v6q6 5 12 0v-6M22 9v8"/></svg>سامانهٔ آزمون</strong><span>نسخهٔ آزمایشی</span></div></header>
+<main>
+<h1>آزمون آمار مقدماتی</h1>
+<small>گروه دوم · ۲۰ سؤال · هر سؤال ۴۵ ثانیه</small>
+<form id="join" novalidate>
+<label for="code">کد ۶ رقمی جلسه</label>
+<small id="source">کد روی تابلوی کلاس را وارد کنید.</small>
+<input id="code" type="text" dir="ltr" inputmode="numeric" aria-describedby="source hint" autocomplete="off" required>
+<p id="hint" role="alert"></p>
+<button id="enter" type="submit">ورود به اتاق انتظار<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" data-cue="enter" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+<details><summary>کد را پیدا نمی‌کنم</summary><p>کد روی تابلوی کلاس است. اگر تابلو را نمی‌بینید، از مدرس کمک بگیرید.</p></details>
+</form>
+<section id="receipt" tabindex="-1" hidden><strong>وارد اتاق انتظار شدید</strong><p>با شروع آزمون از طرف مدرس، پاسخ‌گویی آغاز می‌شود.</p><small>این نمونه به سرور وصل نیست.</small></section>
+</main>
+<script>
+const form = document.querySelector('#join');
+const field = document.querySelector('#code');
+const hint = document.querySelector('#hint');
+const receipt = document.querySelector('#receipt');
+function showWaiting() {
+  form.hidden = true;
+  receipt.hidden = false;
+  receipt.focus();
+}
+try { if (sessionStorage.getItem('demo.entered') === 'yes') showWaiting(); } catch {}
+field.addEventListener('input', () => {
+  hint.textContent = '';
+  field.removeAttribute('aria-invalid');
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const digits = field.value.replace(/[۰-۹٠-٩]/gu, d => String(d.charCodeAt(0) & 15)).replace(/[ \u200f-]/gu, '');
+  // This local fixture accepts a well-formed example, never a live credential.
+  if (!/^[0-9]{6}$/.test(digits)) {
+    field.setAttribute('aria-invalid', 'true');
+    hint.textContent = 'کد باید دقیقاً ۶ رقم باشد.';
+    field.focus();
+    return;
+  }
+  try { sessionStorage.setItem('demo.entered', 'yes'); } catch {}
+  showWaiting();
+});
+</script>
+</html>

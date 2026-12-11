@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI/UX Super Orchestrator"
+  short_description: "Design distinct interfaces and verify real user flows"
+  default_prompt: "Use $ui-ux-super-orchestrator to improve this interface, preserve working behavior, and verify the main task on mobile and desktop."
